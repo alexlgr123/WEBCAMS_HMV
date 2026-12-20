@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e1419">
-<meta name="description" content="Consultez les webcams en direct de Val Cenis, Aussois, Bessans et Bonneval-sur-Arc en Haute Maurienne Vanoise.">
+<meta name="description" content="Consultez les webcams en direct de Haute Maurienne Vanoise, de Collioure et d'Antibes.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Haute Maurienne — Webcams en direct">
-<meta property="og:description" content="Les webcams des stations de Haute Maurienne Vanoise, réunies sur une seule page.">
+<meta property="og:title" content="Webcams en direct — montagne et littoral">
+<meta property="og:description" content="Les webcams de Haute Maurienne Vanoise, de Collioure et d'Antibes, réunies sur une seule page.">
 <!-- Image de partage : une fois le site en ligne, remplacer "preview.jpg" par l'adresse complète
      (ex. https://mon-site.fr/preview.jpg) ici et dans twitter:image — Facebook/WhatsApp l'exigent. -->
 <meta property="og:image" content="preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Webcams de Haute Maurienne Vanoise : Val Cenis, Aussois, Bessans et Bonneval-sur-Arc">
+<meta property="og:image:alt" content="Webcams de Haute Maurienne Vanoise, de Collioure et d'Antibes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Haute Maurienne — Webcams en direct">
-<meta name="twitter:description" content="Consultez les webcams de Val Cenis, Aussois, Bessans et Bonneval-sur-Arc.">
+<meta name="twitter:title" content="Webcams en direct — montagne et littoral">
+<meta name="twitter:description" content="Consultez les webcams de Haute Maurienne Vanoise, de Collioure et d'Antibes.">
 <meta name="twitter:image" content="preview.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Haute Maurienne — Webcams en direct</title>
+<title>Webcams en direct — montagne et littoral</title>
 <style>
   :root {
     --bg: #0e1419;
@@ -275,13 +275,15 @@
 <body>
 
 <header>
-  <h1><span class="live-dot"></span>Haute Maurienne Vanoise — Webcams en direct</h1>
-  <div class="subtitle">Val Cenis · Aussois · Bessans · Bonneval-sur-Arc — images actualisées automatiquement.</div>
+  <h1><span class="live-dot"></span>Webcams en direct — montagne et littoral</h1>
+  <div class="subtitle">Val Cenis · Aussois · Bessans · Bonneval-sur-Arc · Collioure · Antibes — images actualisées automatiquement.</div>
   <nav aria-label="Navigation des stations">
     <a href="#valcenis">Val Cenis</a>
     <a href="#aussois">Aussois</a>
     <a href="#bessans">Bessans</a>
     <a href="#bonneval">Bonneval-sur-Arc</a>
+    <a href="#collioure">Collioure</a>
+    <a href="#antibes">Antibes</a>
   </nav>
   <div class="filter-controls" aria-label="Filtres des webcams">
     <label for="station-filter">Station :
@@ -304,7 +306,7 @@
         <option value="0">Désactivée</option>
       </select>
     </label>
-    <span class="note">Val Cenis et Bessans : images rafraîchies. Aussois et Bonneval : lecteurs interactifs auto-actualisés.</span>
+    <span class="note">Val Cenis et Bessans : images rafraîchies. Les autres webcams utilisent des lecteurs interactifs auto-actualisés.</span>
     <span id="refresh-time" class="refresh-time" aria-live="polite">Aucune actualisation effectuée.</span>
   </div>
 </header>
@@ -315,8 +317,10 @@
   Sources : <a href="https://www.valcenis.com/webcams/" target="_blank" rel="noopener">valcenis.com</a>,
   <a href="https://www.aussois.com/webcam/" target="_blank" rel="noopener">aussois.com</a>,
   <a href="https://www.bessans.com/webcam/" target="_blank" rel="noopener">bessans.com</a>,
-  <a href="https://www.bonneval-sur-arc.com/webcam/" target="_blank" rel="noopener">bonneval-sur-arc.com</a>
-  — flux webcam-hd, skaping et viewsurf. Site non officiel, à but de visualisation.
+  <a href="https://www.bonneval-sur-arc.com/webcam/" target="_blank" rel="noopener">bonneval-sur-arc.com</a>,
+  <a href="https://www.tourisme-collioure.com/webcam-collioure/" target="_blank" rel="noopener">tourisme-collioure.com</a>,
+  <a href="https://leportvauban.com/webcam-direct/" target="_blank" rel="noopener">leportvauban.com</a>
+  — webcam-hd, skaping, viewsurf et lecteurs officiels. Site non officiel, à but de visualisation.
 </footer>
 
 <script>
@@ -335,6 +339,8 @@ const STATIONS = [
         url: "https://app.webcam-hd.com/api/webcam-image/panorama/valcenis_la-met/mega_valcenis_la-met.jpg?config=127" },
       { id: "sommet-solert", name: "Sommet du Solert", alt: "2 540 m", type: "image",
         url: "https://app.webcam-hd.com/api/webcam-image/panorama/valcenis_sommet-solert/mega_valcenis_sommet-solert.jpg?config=124" },
+      { id: "grand-coin", name: "Sommet du Grand Coin", alt: "2 465 m", type: "iframe",
+        url: "https://app.webcam-hd.com/valcenis/sommet-grand-coin?lang=fr" },
       { id: "tk-pont-noir", name: "Téléski du Pont Noir", alt: "1 480 m", type: "image",
         url: "https://app.webcam-hd.com/api/webcam-image/panorama/valcenis_tk-pont-noir/mega_valcenis_tk-pont-noir.jpg?config=128" }
     ]
@@ -383,6 +389,26 @@ const STATIONS = [
         url: "https://pv.viewsurf.com/72/Bonneval-sur-Arc?i=MTUwOg" },
       { id: "village", name: "Le Village", alt: "1 800 m", type: "iframe",
         url: "https://broadcast.viewsurf.com/7c939fabfe29bbdb9f2762b3b3392e2e/capture/13302/playEmbed" }
+    ]
+  },
+  {
+    id: "collioure",
+    name: "Collioure",
+    source: "lecteur touristique",
+    layout: "stack",
+    cams: [
+      { id: "baie-collioure", name: "Baie de Collioure", alt: "Méditerranée", type: "iframe",
+        url: "https://www.tourisme-collioure.com/webcam-collioure/" }
+    ]
+  },
+  {
+    id: "antibes",
+    name: "Antibes",
+    source: "lecteur Port Vauban",
+    layout: "stack",
+    cams: [
+      { id: "port-vauban", name: "Port Vauban", alt: "Antibes", type: "iframe",
+        url: "https://leportvauban.com/webcam-direct/" }
     ]
   }
 ];
